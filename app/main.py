@@ -2,6 +2,7 @@
 import argparse
 import csv
 import logging
+import os
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -9,7 +10,7 @@ from pathlib import Path
 from app import clients
 
 log = logging.getLogger("netauto")
-UP = {"reachable", "online"}
+UP = {"reachable", "online", "up"}
 
 
 def collect(sources):
@@ -78,8 +79,11 @@ def main():
     if args.command == "configure":
         configure(args)
         return 0
-    devices, errors = collect({"DNA Center": clients.dnac_devices,
-                               "Meraki": clients.meraki_devices})
+    available = {"CSR1000v": ("IOSXE_HOST", clients.iosxe_devices),
+                 "DNA Center": ("DNAC_HOST", clients.dnac_devices),
+                 "Meraki": ("MERAKI_API_KEY", clients.meraki_devices)}
+    devices, errors = collect({name: function for name, (key, function)
+                               in available.items() if os.getenv(key)})
     log.info("Reporte: %s", write_report(devices))
     clients.webex_notify(summarize(devices, errors))
     return 1 if errors else 0

@@ -56,3 +56,13 @@ def webex_notify(text):
     call("POST", "https://webexapis.com/v1/messages",
          headers={"Authorization": f"Bearer {env('WEBEX_TOKEN')}"},
          json={"roomId": env("WEBEX_ROOM_ID"), "markdown": text})
+
+
+def iosxe_devices():
+    data = restconf("GET", "Cisco-IOS-XE-interfaces-oper:interfaces")
+    items = data["Cisco-IOS-XE-interfaces-oper:interfaces"]["interface"]
+    return [{"origen": "CSR1000v", "nombre": i["name"],
+             "ip": i.get("ipv4") or "-",
+             "estado": "up" if i["oper-status"] == "if-oper-state-ready"
+             else i["oper-status"]}
+            for i in items if i["name"] != "Control Plane"]

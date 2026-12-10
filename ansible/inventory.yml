@@ -9,3 +9,6 @@ all:
         ansible_network_os: cisco.ios.ios
         ansible_user: "{{ lookup('env', 'IOSXE_USER') }}"
         ansible_password: "{{ lookup('env', 'IOSXE_PASSWORD') }}"
+        ansible_libssh_key_exchange_algorithms: "+diffie-hellman-group14-sha1"
+        ansible_libssh_hostkeys: "ssh-rsa"
+        ansible_libssh_publickey_algorithms: "ssh-rsa"
