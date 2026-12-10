@@ -1,0 +1,13 @@
+- name: Configuración base y respaldo IOS-XE
+  hosts: iosxe
+  gather_facts: false
+  tasks:
+    - name: Aplicar banner
+      cisco.ios.ios_banner:
+        banner: motd
+        text: "Acceso solo para personal autorizado"
+        state: present
+
+    - name: Respaldar la configuración
+      cisco.ios.ios_config:
+        backup: true

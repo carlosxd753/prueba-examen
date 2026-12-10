@@ -1,0 +1,5 @@
+requests
+ansible-core
+ansible-pylibssh
+pytest
+flake8

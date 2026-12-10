@@ -1,0 +1,4 @@
+.env
+reports/*.csv
+ansible/backup/
+__pycache__/
