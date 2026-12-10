@@ -4,7 +4,9 @@ from app.main import collect, loopback_payload, summarize
 def test_collect_tolera_fallos():
     def falla():
         raise RuntimeError("sin acceso")
-    ok = lambda: [{"nombre": "r1", "origen": "x", "estado": "online"}]
+
+    def ok():
+        return [{"nombre": "r1", "origen": "x", "estado": "online"}]
     devices, errors = collect({"a": ok, "b": falla})
     assert len(devices) == 1 and errors == ["b"]
 

@@ -26,7 +26,7 @@ pipeline {
       steps {
         withCredentials([file(credentialsId: 'netauto-env', variable: 'ENV_FILE')]) {
           sh 'docker run --rm --env-file $ENV_FILE netauto:$BUILD_NUMBER configure --apply'
-          sh 'docker run --rm --env-file $ENV_FILE --entrypoint ansible-playbook netauto:$BUILD_NUMBER -i ansible/inventory.yml ansible/playbook.yml'
+          sh 'docker run --rm --env-file $ENV_FILE -e ANSIBLE_HOST_KEY_CHECKING=False --entrypoint ansible-playbook netauto:$BUILD_NUMBER -i ansible/inventory.yml ansible/playbook.yml'
         }
       }
     }
